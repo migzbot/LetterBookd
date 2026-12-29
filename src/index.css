@@ -1,9 +1,18 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Libre+Caslon+Display&display=swap');
 
 :root {
+  color-scheme: dark;
+  --page: #14181c;
+  --panel: #1d2228;
+  --panel-raised: #252b32;
+  --text: #f2f0e8;
+  --muted: #a2a6a8;
+  --border: #393f45;
+  --accent: #e34b55;
+  --accent-hover: #c83843;
   font-family: 'DM Sans', sans-serif;
-  color: #1d211b;
-  background: #f3efe4;
+  color: var(--text);
+  background: var(--page);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
 }
@@ -30,12 +39,14 @@ button { cursor: pointer; }
   overflow: hidden;
   min-height: 100vh;
   padding: 42px clamp(36px, 5vw, 76px);
-  color: #f7f2e7;
+  color: var(--text);
   background:
-    linear-gradient(rgba(28, 49, 38, 0.15), rgba(28, 49, 38, 0.15)),
+    linear-gradient(rgba(20, 24, 28, 0.35), rgba(20, 24, 28, 0.35)),
     repeating-linear-gradient(90deg, transparent 0 89px, rgba(255,255,255,.025) 89px 90px),
-    #294737;
+    #191e23;
 }
+
+.brand-mark .mark-leaf, .mobile-brand .mark-leaf { color: var(--accent); }
 
 .brand-mark, .mobile-brand {
   display: flex;
@@ -82,7 +93,7 @@ button { cursor: pointer; }
 .brand-copy > p:last-child {
   max-width: 430px;
   margin: 28px 0 0;
-  color: rgba(247, 242, 231, 0.78);
+  color: rgba(242, 240, 232, 0.72);
   font-family: Georgia, serif;
   font-size: 17px;
   line-height: 1.65;
@@ -107,22 +118,22 @@ button { cursor: pointer; }
   right: -40px;
   bottom: 0;
   height: 9px;
-  background: #b89a67;
-  box-shadow: 0 5px 0 #806647;
+  background: var(--accent);
+  box-shadow: 0 5px 0 #8e3039;
 }
 
 .book { display: block; width: 48px; border: 1px solid rgba(25, 38, 29, 0.18); }
-.book-one { height: 118px; background: #d2a66f; }
-.book-two { height: 142px; background: #e9dfbd; }
-.book-three { height: 132px; background: #738a72; }
-.book-four { height: 108px; background: #9a664d; }
+.book-one { height: 118px; background: #9e3941; }
+.book-two { height: 142px; background: #c8bda5; }
+.book-three { height: 132px; background: #475c56; }
+.book-four { height: 108px; background: #77453f; }
 
 .form-panel {
   display: grid;
   place-items: center;
   min-height: 100vh;
   padding: 56px clamp(32px, 7vw, 110px);
-  background: #f8f5ec;
+  background: var(--panel);
 }
 
 .mobile-brand { display: none; }
@@ -130,7 +141,7 @@ button { cursor: pointer; }
 .form-wrap { width: min(420px, 100%); }
 
 .form-eyebrow {
-  color: #68705f;
+  color: var(--muted);
   margin-bottom: 10px;
 }
 
@@ -145,7 +156,7 @@ button { cursor: pointer; }
 form > label, .password-label label {
   display: block;
   margin-bottom: 8px;
-  color: #43483e;
+  color: var(--text);
   font-size: 13px;
   font-weight: 600;
 }
@@ -153,19 +164,19 @@ form > label, .password-label label {
 form input {
   width: 100%;
   height: 52px;
-  border: 1px solid #cbcabc;
+  border: 1px solid var(--border);
   border-radius: 4px;
   outline: none;
   padding: 0 14px;
-  color: #20231e;
-  background: #fffef9;
+  color: var(--text);
+  background: var(--panel-raised);
   transition: border-color 150ms ease, box-shadow 150ms ease;
 }
 
-form input::placeholder { color: #9a9b91; }
+form input::placeholder { color: #8a9094; }
 form input:focus {
-  border-color: #526653;
-  box-shadow: 0 0 0 3px rgba(82, 102, 83, 0.11);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(227, 75, 85, 0.16);
 }
 
 .password-label {
@@ -187,7 +198,7 @@ form input:focus {
   transform: translateY(-50%);
   border: 0;
   padding: 6px;
-  color: #5d6457;
+  color: #c3c5c3;
   background: transparent;
   font-size: 12px;
   font-weight: 600;
@@ -196,7 +207,7 @@ form input:focus {
 .text-button {
   border: 0;
   padding: 0;
-  color: #3e5c46;
+  color: var(--accent);
   background: transparent;
   font-size: 12px;
   font-weight: 600;
@@ -205,7 +216,7 @@ form input:focus {
 .form-message {
   min-height: 18px;
   margin: 10px 0 -2px;
-  color: #796345;
+  color: #f08b8f;
   font-size: 12px;
 }
 
@@ -216,18 +227,18 @@ form input:focus {
   border: 0;
   border-radius: 4px;
   color: #fff;
-  background: #315340;
+  background: var(--accent);
   font-weight: 600;
   transition: background 150ms ease, transform 150ms ease;
 }
 
-.primary-button:hover { background: #244433; }
+.primary-button:hover { background: var(--accent-hover); }
 .primary-button:active { transform: translateY(1px); }
 
 .mode-switch {
   margin: 24px 0 0;
   text-align: center;
-  color: #77796f;
+  color: var(--muted);
   font-size: 13px;
 }
 
@@ -246,7 +257,7 @@ form input:focus {
     align-self: start;
     width: min(420px, 100%);
     margin: 0 auto;
-    color: #315340;
+    color: var(--text);
   }
   .form-wrap { margin-top: clamp(70px, 14vh, 130px); }
   .form-wrap h2 { font-size: 40px; }
@@ -260,4 +271,204 @@ form input:focus {
 
 @media (prefers-reduced-motion: reduce) {
   * { scroll-behavior: auto !important; transition: none !important; }
+}
+
+.profile-page {
+  min-height: 100vh;
+  background: var(--page);
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 78px;
+  padding: 0 clamp(24px, 7vw, 104px);
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+}
+
+.sign-out-button {
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 9px 15px;
+  color: var(--text);
+  background: transparent;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.profile-content {
+  width: min(1060px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 64px 0 88px;
+}
+
+.profile-hero {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+  padding-bottom: 54px;
+  border-bottom: 1px solid var(--border);
+}
+
+.profile-picture {
+  flex: 0 0 auto;
+  width: 148px;
+  height: 148px;
+  border: 5px solid var(--panel-raised);
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
+}
+
+.profile-eyebrow {
+  margin: 0 0 9px;
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.profile-details h1 {
+  margin: 0;
+  font-family: 'Libre Caslon Display', Georgia, serif;
+  font-size: clamp(38px, 5vw, 54px);
+  font-weight: 400;
+  line-height: 1;
+}
+
+.profile-username {
+  margin: 8px 0 0;
+  color: #c2a0a0;
+  font-size: 14px;
+}
+
+.profile-bio {
+  margin: 18px 0 10px;
+  color: #c4c6c3;
+  font-family: Georgia, serif;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.profile-stats {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.profile-stats strong { color: var(--text); }
+.profile-stats span { padding: 0 7px; }
+
+.book-shelf { padding-top: 42px; }
+
+.shelf-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+
+.shelf-heading h2 {
+  margin: 0;
+  font-family: 'Libre Caslon Display', Georgia, serif;
+  font-size: 31px;
+  font-weight: 400;
+}
+
+.shelf-count {
+  padding-bottom: 4px;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.book-card { min-width: 0; }
+
+.book-cover {
+  display: flex;
+  aspect-ratio: 0.72;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  padding: clamp(13px, 2vw, 22px);
+  color: #f7f2e7;
+  box-shadow: 0 7px 18px rgba(0, 0, 0, 0.32);
+  font-family: Georgia, serif;
+  text-align: center;
+}
+
+.book-cover > span {
+  align-self: center;
+  margin: auto 0;
+  font-size: clamp(17px, 2.5vw, 28px);
+  line-height: 1.05;
+}
+
+.book-cover small {
+  font-size: clamp(8px, 1vw, 11px);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.secret-history { background: radial-gradient(ellipse at 50% 43%, #a27c4d 0 3%, transparent 4%), linear-gradient(145deg, #263d37, #162923 75%); }
+.pride-prejudice { color: #f2e8d8; background: linear-gradient(135deg, #8b4544, #512d35); }
+.beloved { background: radial-gradient(ellipse at 55% 48%, #bd8c5e 0 4%, transparent 5%), linear-gradient(150deg, #774638, #3c2927); }
+.room-ones-own { color: #ecede3; background: linear-gradient(145deg, #586a60, #303c38); }
+.tomorrow { color: #f9f2e5; background: linear-gradient(145deg, #c34f4b, #8d3548 54%, #49354f); }
+.small-things { background: linear-gradient(160deg, #6e7971, #303c38); }
+.crying-h-mart { color: #f4e7df; background: linear-gradient(145deg, #9c5b57, #603c43); }
+.thursday-club { color: #f9f3df; background: linear-gradient(145deg, #74835b, #394831); }
+
+.book-card h3 {
+  margin: 13px 0 4px;
+  font-family: Georgia, serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.35;
+}
+
+.book-card > p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+button:focus-visible {
+  outline: 3px solid rgba(227, 75, 85, 0.7);
+  outline-offset: 3px;
+}
+
+@media (max-width: 620px) {
+  .site-header { height: 68px; padding-inline: 20px; }
+  .profile-content { width: min(100% - 40px, 440px); padding-top: 38px; }
+  .profile-hero { align-items: flex-start; gap: 18px; padding-bottom: 36px; }
+  .profile-picture { width: 92px; height: 92px; }
+  .profile-details h1 { font-size: 38px; }
+  .profile-bio { margin-top: 13px; font-size: 14px; }
+  .book-shelf { padding-top: 34px; }
+  .shelf-heading h2 { font-size: 27px; }
+  .book-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; }
+  .book-cover { aspect-ratio: 0.78; }
+  .book-cover > span { font-size: clamp(20px, 6vw, 28px); }
+  .book-cover small { font-size: 9px; }
+}
+
+@media (max-width: 380px) {
+  .profile-hero { flex-direction: column; }
+  .shelf-heading h2 { font-size: 24px; }
+  .shelf-count { font-size: 9px; }
 }

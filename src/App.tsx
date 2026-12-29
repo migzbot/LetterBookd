@@ -8,6 +8,7 @@ function App() {
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
   const [message, setMessage] = useState('')
+  const [isSignedIn, setIsSignedIn] = useState(false)
 
   const isCreateAccount = mode === 'create-account'
 
@@ -34,7 +35,64 @@ function App() {
       return
     }
 
-    setMessage(isCreateAccount ? 'Account created. Welcome to LetterBookd.' : 'Signed in. Welcome back.')
+    setIsSignedIn(true)
+  }
+
+  if (isSignedIn) {
+    return (
+      <main className="profile-page">
+        <header className="site-header">
+          <div className="brand-mark" aria-label="LetterBookd">
+            <span className="mark-leaf" aria-hidden="true">L</span>
+            <span>LetterBookd</span>
+          </div>
+          <button className="sign-out-button" type="button" onClick={() => setIsSignedIn(false)}>
+            Sign out
+          </button>
+        </header>
+
+        <div className="profile-content">
+          <section className="profile-hero" aria-labelledby="profile-name">
+            <img
+              className="profile-picture"
+              src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=320&h=320&q=85"
+              alt="Ava Bennett"
+            />
+            <div className="profile-details">
+              <p className="profile-eyebrow">A little about this reader</p>
+              <h1 id="profile-name">Ava Bennett</h1>
+              <p className="profile-username">@avareads</p>
+              <p className="profile-bio">Collecting stories, quiet mornings, and books worth passing on.</p>
+              <p className="profile-stats"><strong>128</strong> books read <span aria-hidden="true">·</span> <strong>Since 2021</strong></p>
+            </div>
+          </section>
+
+          <BookShelf
+            id="all-time-favorites"
+            eyebrow="The forever shelf"
+            title="Top 4 books of all time"
+            books={[
+              { title: 'The Secret History', author: 'Donna Tartt', style: 'secret-history' },
+              { title: 'Pride and Prejudice', author: 'Jane Austen', style: 'pride-prejudice' },
+              { title: 'Beloved', author: 'Toni Morrison', style: 'beloved' },
+              { title: 'A Room of One’s Own', author: 'Virginia Woolf', style: 'room-ones-own' },
+            ]}
+          />
+
+          <BookShelf
+            id="recent-reads"
+            eyebrow="Freshly turned pages"
+            title="Recently read"
+            books={[
+              { title: 'Tomorrow, and Tomorrow, and Tomorrow', author: 'Gabrielle Zevin', style: 'tomorrow' },
+              { title: 'Small Things Like These', author: 'Claire Keegan', style: 'small-things' },
+              { title: 'Crying in H Mart', author: 'Michelle Zauner', style: 'crying-h-mart' },
+              { title: 'The Thursday Murder Club', author: 'Richard Osman', style: 'thursday-club' },
+            ]}
+          />
+        </div>
+      </main>
+    )
   }
 
   return (
@@ -129,3 +187,42 @@ function App() {
 }
 
 export default App
+
+type Book = {
+  title: string
+  author: string
+  style: string
+}
+
+type BookShelfProps = {
+  id: string
+  eyebrow: string
+  title: string
+  books: Book[]
+}
+
+function BookShelf({ id, eyebrow, title, books }: BookShelfProps) {
+  return (
+    <section className="book-shelf" aria-labelledby={`${id}-heading`}>
+      <div className="shelf-heading">
+        <div>
+          <p className="profile-eyebrow">{eyebrow}</p>
+          <h2 id={`${id}-heading`}>{title}</h2>
+        </div>
+        <span className="shelf-count">0{books.length} books</span>
+      </div>
+      <ul className="book-grid">
+        {books.map((book) => (
+          <li className="book-card" key={book.title}>
+            <div className={`book-cover ${book.style}`} role="img" aria-label={`Cover artwork for ${book.title}`}>
+              <span>{book.title}</span>
+              <small>{book.author}</small>
+            </div>
+            <h3>{book.title}</h3>
+            <p>{book.author}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
